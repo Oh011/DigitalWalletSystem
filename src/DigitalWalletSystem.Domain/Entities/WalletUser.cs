@@ -19,7 +19,7 @@ namespace DigitalWalletSystem.Domain.Entities
         public long AuthUserId { get; set; }
 
         public KycStatus KycStatus { get; set; } = KycStatus.NotStarted;
-        public string ? ProfileImage { get; set; }
+        public string ? ProfileImageUrl { get; set; }
 
 
         public string? NationalId { get; set; }

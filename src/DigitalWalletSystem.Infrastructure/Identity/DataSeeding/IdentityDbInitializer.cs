@@ -1,7 +1,7 @@
 ﻿
 using DigitalWalletSystem.Application.Abstractions.Security;
 using DigitalWalletSystem.Application.Abstractions.Services;
-using DigitalWalletSystem.Infrastructure.Identity.Enums;
+using DigitalWalletSystem.Domain.Enums;
 using DigitalWalletSystem.Infrastructure.Identity.Models;
 using DigitalWalletSystem.Infrastructure.Identity.Security;
 using DigitalWalletSystem.Infrastructure.Persistence.Context;

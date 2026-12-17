@@ -3,6 +3,7 @@ using DigitalWalletSystem.Application.Abstractions.Security;
 using DigitalWalletSystem.Application.Features.Authentication.Commands;
 using DigitalWalletSystem.Application.Features.Authentication.Dtos.Results;
 using DigitalWalletSystem.Shared.Results;
+using DigitalWalletSystem.WebAPI.Extensions;
 using DigitalWalletSystem.WebAPI.Responses.Api;
 using DigitalWalletSystem.WebAPI.Responses.Auth;
 using DigitalWalletSystem.WebAPI.Services;
@@ -25,11 +26,12 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         /// <remarks>Anonymous. Creates the identity user (and domain user via orchestration) and queues a confirmation email.</remarks>
         [HttpPost("register")]
         [AllowAnonymous]
-        public async Task<ActionResult<IApiResponse>> Register(RegisterUserCommand command)
+        public async Task<ActionResult<ApiResponse>> Register(RegisterUserCommand command)
         {
             var result = await mediator.Send(command);
-            var response = result.ToApiResponse();
-            return StatusCode(response.StatusCode, response);
+            
+            return result.ToApiResponse();
+
         }
 
         /// <summary>
@@ -38,17 +40,17 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         /// <remarks>Anonymous. On success, sets an HttpOnly refresh token cookie and returns the access token in the response body.</remarks>
         [HttpPost("login")]
         [AllowAnonymous]
-        public async Task<ActionResult<IApiResponse>> Login(LoginUserCommand command)
+        public async Task<ActionResult<ApiResponse>> Login(LoginUserCommand command)
         {
             var result = await mediator.Send(command);
 
             if (result.IsSuccess && result.Value is not null)
             {
                 cookieService.SetRefreshToken(result.Value.RefreshToken, result.Value.RefreshTokenExpiration);
-                return Ok(ApiResponseFactory.Success(LoginResponse.FromResult(result.Value)));
+                return Ok(ApiResponse<LoginResponse>.Ok(LoginResponse.FromResult(result.Value)));
             }
 
-            return StatusCode(result.ToApiResponse().StatusCode, result.ToApiResponse());
+            return result.ToApiResponse();
         }
 
         /// <summary>
@@ -57,14 +59,14 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         /// <remarks>Anonymous. Refresh token is read from the HttpOnly cookie if present, otherwise from the request body (mobile clients).</remarks>
         [HttpPost("refresh-token")]
         [AllowAnonymous]
-        public async Task<ActionResult<IApiResponse>> RefreshToken([FromBody] RefreshAccessTokenCommand request)
+        public async Task<ActionResult<ApiResponse>> RefreshToken([FromBody] RefreshAccessTokenCommand request)
         {
             var refreshToken = Request.Cookies["refreshToken"] ?? request.RefreshToken;
 
             if (string.IsNullOrEmpty(refreshToken))
             {
                 if (request.RefreshToken == null)
-                    return Unauthorized(ApiResponseFactory.Failure("UnAuthorized", HttpStatusCode.Unauthorized));
+                    return Unauthorized(ApiResponse.Unauthorized("UnAuthorized"));
 
                 refreshToken = request.RefreshToken;
             }
@@ -76,12 +78,11 @@ namespace DigitalWalletSystem.WebAPI.Controllers
             if (result.IsSuccess && result.Value is not null)
             {
                 cookieService.SetRefreshToken(result.Value.RefreshToken, result.Value.RefreshTokenExpiration);
-                return Ok(ApiResponseFactory.Success(new AuthenticationResponse(
-                    result.Value.Email, result.Value.UserId, result.Value.UserName, result.Value.AccessToken)));
+                return Ok(ApiResponse<LoginResponse>.Ok(LoginResponse.FromResult(result.Value)));
             }
 
-            var response = result.ToApiResponse();
-            return StatusCode(response.StatusCode, response);
+        
+            return result.ToApiResponse();
         }
 
         /// <summary>
@@ -90,11 +91,11 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         /// <remarks>Anonymous. GET because the link is clicked directly from the email client.</remarks>
         [HttpGet("confirm-email")]
         [AllowAnonymous]
-        public async Task<ActionResult<IApiResponse>> ConfirmEmail([FromQuery] ConfirmEmailCommand command)
+        public async Task<ActionResult<ApiResponse>> ConfirmEmail([FromQuery] ConfirmEmailCommand command)
         {
             var result = await mediator.Send(command);
-            var response = result.ToApiResponse();
-            return StatusCode(response.StatusCode, response);
+
+            return result.ToApiResponse();
         }
 
         /// <summary>
@@ -103,11 +104,11 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         /// <remarks>Anonymous. Rate-limited per account to prevent mail-bombing.</remarks>
         [HttpPost("resend-confirmation")]
         [AllowAnonymous]
-        public async Task<ActionResult<IApiResponse>> ResendConfirmEmail(ResendConfirmationEmailCommand command)
+        public async Task<ActionResult<ApiResponse>> ResendConfirmEmail(ResendConfirmationEmailCommand command)
         {
             var result = await mediator.Send(command);
-            var response = result.ToApiResponse();
-            return StatusCode(response.StatusCode, response);
+            return result.ToApiResponse();
+
         }
 
         /// <summary>
@@ -116,11 +117,12 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         /// <remarks>Anonymous. Always returns a generic success response, regardless of whether the email exists, to prevent account enumeration.</remarks>
         [HttpPost("forgot-password")]
         [AllowAnonymous]
-        public async Task<ActionResult<IApiResponse>> ForgotPassword(ForgotPasswordCommand command)
+        public async Task<ActionResult<ApiResponse>> ForgotPassword(ForgotPasswordCommand command)
         {
             var result = await mediator.Send(command);
-            var response = result.ToApiResponse();
-            return StatusCode(response.StatusCode, response);
+             
+            return result.ToApiResponse();
+
         }
 
         /// <summary>
@@ -129,11 +131,11 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         /// <remarks>Anonymous. Consumes the reset token, updates the password hash, and revokes all existing sessions.</remarks>
         [HttpPost("reset-password")]
         [AllowAnonymous]
-        public async Task<ActionResult<IApiResponse>> ResetPassword(ResetPasswordCommand command)
+        public async Task<ActionResult<ApiResponse>> ResetPassword(ResetPasswordCommand command)
         {
             var result = await mediator.Send(command);
-            var response = result.ToApiResponse();
-            return StatusCode(response.StatusCode, response);
+            return result.ToApiResponse();
+
         }
 
         /// <summary>
@@ -142,27 +144,27 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         /// <remarks>Requires authentication. Verifies the old password before updating to the new one.</remarks>
         [HttpPost("change-password")]
         [Authorize]
-        public async Task<ActionResult<IApiResponse>> ChangePassword(ChangePasswordCommand command)
+        public async Task<ActionResult<ApiResponse>> ChangePassword(ChangePasswordCommand command)
         {
             var result = await mediator.Send(command);
-            var response = result.ToApiResponse();
-            return StatusCode(response.StatusCode, response);
+            return result.ToApiResponse();
+            
         }
 
 
         [HttpPost("logout")]
         [AllowAnonymous]
-        public async Task<ActionResult<IApiResponse>> LogOut(
+        public async Task<ActionResult<ApiResponse>> LogOut(
             [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] LogOutCommanad? request)
         {
             var refreshToken = Request.Cookies["refreshToken"] ?? request?.RefreshToken;
 
             var result = await mediator.Send(new LogOutCommanad { RefreshToken = refreshToken });
-            var response = result.ToApiResponse();
 
             cookieService.RemoveRefreshToken();
 
-            return StatusCode(response.StatusCode, response);
+            return result.ToApiResponse();
+            
         }
     }
 

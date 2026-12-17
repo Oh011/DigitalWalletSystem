@@ -1,10 +1,14 @@
-﻿using DigitalWalletSystem.Shared.Errors;
-using DigitalWalletSystem.Shared.Results;
-using DigitalWalletSystem.WebAPI.Responses.Api;
+﻿
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using DigitalWalletSystem.WebAPI.Responses.Api;
+using DigitalWalletSystem.Shared.Errors;
+using DigitalWalletSystem.Shared.Results;
 
-namespace DigitalWalletSystem.Api.Extensions
+namespace DigitalWalletSystem.WebAPI.Extensions
 {
+
     public static class ResultExtensions
     {
 
@@ -29,77 +33,83 @@ namespace DigitalWalletSystem.Api.Extensions
             _ => HttpStatusCode.OK
         };
 
-        public static IApiResponse ToApiResponse<T>(this Result<T> result)
+        public static ActionResult<ApiResponse> ToApiResponse<T>(this Result<T> result)
         {
-            var statusCode = HttpStatusCode.OK; 
-
             if (result.IsSuccess)
             {
+                var successResponse = result.Status switch
+                {
+                    SuccessType.Created =>
+                        ApiResponse<T>.Created(result.Value!, result.Message),
 
-                 statusCode = MapSuccess(result.Status);
+                    SuccessType.NoContent =>
+                        ApiResponse<T>.NoContent(result.Message),
 
-                if (result.Value is not null)
-                    return ApiResponseFactory.Success(result.Value, statusCode);
+                    _ =>
+                        ApiResponse<T>.Ok(result.Value!, result.Message)
+                };
 
-                else if (result.Value is null && result.Message is not null)
-                    return ApiResponseFactory.Success(result.Message, statusCode);
-
-            return ApiResponseFactory.Success(result.Message ?? "Operation completed successfully",statusCode);
+                return new ObjectResult(successResponse)
+                {
+                    StatusCode = (int)MapSuccess(result.Status)
+                };
             }
 
-            statusCode = MapError(result.Error);
+            var errorResponse = result.ValidationErrors is not null && result.ValidationErrors.Any()
+                ? ApiResponse<T>.Validation(result.ValidationErrors, result.Message)
+                : result.Error switch
+                {
+                    ErrorType.NotFound => ApiResponse<T>.NotFound(result.Message),
+                    ErrorType.Conflict => ApiResponse<T>.Conflict(result.Message),
+                    ErrorType.Unauthorized => ApiResponse<T>.Unauthorized(result.Message),
+                    ErrorType.Forbidden => ApiResponse<T>.Forbidden(result.Message),
+                    ErrorType.Validation => ApiResponse<T>.Validation(result.ValidationErrors, result.Message ?? "Validation failed"),
+                    ErrorType.Infrastructure => ApiResponse<T>.Infrastructure(result.Message),
+                    _ => ApiResponse<T>.Internal(result.Message)
+                };
 
-            if (result.ValidationErrors is not null && result.ValidationErrors.Any())
+            return new ObjectResult(errorResponse)
             {
-                return ApiResponseFactory.Failure(
-                    result.Message ?? "Validation failed",
-                    result.ValidationErrors,
-                    statusCode
-                );
-            }
-
-            return ApiResponseFactory.Failure(
-                result.Message ?? "Operation failed",
-                statusCode
-            );
+                StatusCode = (int)MapError(result.Error)
+            };
         }
 
-    
 
-
-       public static IApiResponse ToApiResponse(this Result result)
+        public static ActionResult<ApiResponse> ToApiResponse(this Result result)
         {
-            var statusCode = HttpStatusCode.OK;
-
             if (result.IsSuccess)
             {
+                var success = result.Status switch
+                {
+                    SuccessType.Created => ApiResponse.Created(result.Message),
+                    SuccessType.NoContent => ApiResponse.NoContent(result.Message),
+                    _ => ApiResponse.Ok(result.Message)
+                };
 
-                statusCode = MapSuccess(result.Status);
-
-
-                if ( result.Message is not null)
-                    return ApiResponseFactory.Success(result.Message, statusCode);
-
-                return ApiResponseFactory.Success(result.Message ?? "Operation completed successfully", statusCode);
+                return new ObjectResult(success)
+                {
+                    StatusCode = (int)MapSuccess(result.Status)
+                };
             }
 
-            statusCode = MapError(result.Error);
+            var error = result.ValidationErrors is not null && result.ValidationErrors.Any()
+                ? ApiResponse.Validation(result.ValidationErrors, result.Message)
+                : result.Error switch
+                {
+                    ErrorType.NotFound => ApiResponse.NotFound(result.Message),
+                    ErrorType.Conflict => ApiResponse.Conflict(result.Message),
+                    ErrorType.Unauthorized => ApiResponse.Unauthorized(result.Message),
+                    ErrorType.Forbidden => ApiResponse.Forbidden(result.Message),
+                    ErrorType.Validation => ApiResponse.Validation(result.ValidationErrors, result.Message ?? "Validation failed"),
+                    ErrorType.Infrastructure => ApiResponse.Infrastructure(result.Message),
+                    _ => ApiResponse.Internal(result.Message)
+                };
 
-            if (result.ValidationErrors is not null && result.ValidationErrors.Any())
+            return new ObjectResult(error)
             {
-                return ApiResponseFactory.Failure(
-                    result.Message ?? "Validation failed",
-                    result.ValidationErrors,
-                    statusCode
-                );
-            }
-
-            return ApiResponseFactory.Failure(
-                result.Message ?? "Operation failed",
-                statusCode
-            );
+                StatusCode = (int)MapError(result.Error)
+            };
         }
-
     }
 
 }

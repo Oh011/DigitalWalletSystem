@@ -6,14 +6,13 @@ using DigitalWalletSystem.Application.Abstractions.Services;
 using DigitalWalletSystem.Application.Common.Errors;
 using DigitalWalletSystem.Application.Common.Messages.Success;
 using DigitalWalletSystem.Application.Features.Authentication.Dtos.Internal;
+using DigitalWalletSystem.Domain.Enums;
 using DigitalWalletSystem.Infrastructure.EmailTemplates.Builder;
 using DigitalWalletSystem.Infrastructure.Identity.Access;
-using DigitalWalletSystem.Infrastructure.Identity.Enums;
 using DigitalWalletSystem.Infrastructure.Identity.Models;
 using DigitalWalletSystem.Infrastructure.Identity.Security;
 using DigitalWalletSystem.Infrastructure.Services;
 using DigitalWalletSystem.Shared.Dtos;
-using DigitalWalletSystem.Shared.Errors;
 using DigitalWalletSystem.Shared.Results;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -21,7 +20,7 @@ using System.Security.Cryptography;
 
 namespace DigitalWalletSystem.Infrastructure.Identity.Services.Implementations
 {
-    internal class PasswordService(IUrlBuilder urlBuilder, IEmailTemplateBuilder templateBuilder, IBackgroundJobQueue backGroundJobQueue, IUnitOfWork unitOfWork , UserQueryService userQueryService, CredentialValidator validator,   Hasher hasher) : IPasswordService
+    internal class PasswordService(IAuthUrlBuilder urlBuilder, IEmailTemplateBuilder templateBuilder, IBackgroundJobQueue backGroundJobQueue, IUnitOfWork unitOfWork , UserQueryService userQueryService, CredentialValidator validator,   Hasher hasher) : IPasswordService
     {
 
 

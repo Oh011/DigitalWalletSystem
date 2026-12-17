@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DigitalWalletSystem.Infrastructure.Services
+namespace DigitalWalletSystem.Application.Abstractions.Services
 {
-    internal interface IUrlBuilder
+    public interface IAuthUrlBuilder
     {
 
 

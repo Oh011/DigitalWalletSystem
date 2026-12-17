@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DigitalWalletSystem.Infrastructure.Identity.Enums
+namespace DigitalWalletSystem.Domain.Enums
 {
     public enum AccountStatus
     {

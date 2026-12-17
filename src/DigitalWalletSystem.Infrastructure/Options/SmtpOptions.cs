@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DigitalWalletSystem.Shared.Options
+namespace DigitalWalletSystem.Infrastructure.Options
 {
     public class SmtpOptions
     {

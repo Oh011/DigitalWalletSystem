@@ -1,4 +1,5 @@
 ﻿using DigitalWalletSystem.Domain.Entities;
+using DigitalWalletSystem.Infrastructure.Options;
 using DigitalWalletSystem.Infrastructure.Persistence.Context;
 using DigitalWalletSystem.Infrastructure.Persistence.DataSeeding.Initialzer;
 using DigitalWalletSystem.Infrastructure.Persistence.DataSeeding.Seeders;

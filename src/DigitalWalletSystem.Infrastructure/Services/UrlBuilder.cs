@@ -1,4 +1,6 @@
-﻿using DigitalWalletSystem.Shared.Options;
+﻿using DigitalWalletSystem.Application.Abstractions.Services;
+using DigitalWalletSystem.Infrastructure.Options;
+using DigitalWalletSystem.Shared.Options;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
@@ -6,10 +8,10 @@ using System.Text;
 
 namespace DigitalWalletSystem.Infrastructure.Services
 {
-    internal class UrlBuilder:IUrlBuilder
+    internal class AuthUrlBuilder:IAuthUrlBuilder
     {
         private readonly AppUrlOptions _options;
-        public UrlBuilder(IOptions<AppUrlOptions> options)
+        public AuthUrlBuilder(IOptions<AppUrlOptions> options)
         {
             _options = options.Value;
         }

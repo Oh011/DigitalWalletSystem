@@ -2,8 +2,8 @@
 using DigitalWalletSystem.Application.Abstractions.Security;
 using DigitalWalletSystem.Application.Common.Errors;
 using DigitalWalletSystem.Application.Features.Authentication.Dtos.Internal;
+using DigitalWalletSystem.Domain.Enums;
 using DigitalWalletSystem.Infrastructure.Identity.Access;
-using DigitalWalletSystem.Infrastructure.Identity.Enums;
 using DigitalWalletSystem.Infrastructure.Identity.Models;
 using DigitalWalletSystem.Infrastructure.Identity.Security;
 using DigitalWalletSystem.Shared.Results;

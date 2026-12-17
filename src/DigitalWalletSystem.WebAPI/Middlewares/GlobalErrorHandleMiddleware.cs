@@ -49,7 +49,7 @@ namespace NotificationService.Api.Middlewares
 
             _logger.LogError(exception, "An unhandled exception occurred while processing the request.");
 
-            var response=ApiResponseFactory.Failure("An unexpected error occurred. Please try again later.");
+            var response=ApiResponse.Internal("An unexpected error occurred. Please try again later.");
 
 
 

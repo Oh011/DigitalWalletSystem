@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DigitalWalletSystem.Shared.Options
+namespace DigitalWalletSystem.Infrastructure.Options
 {
     public class DataSeedingOptions
     {

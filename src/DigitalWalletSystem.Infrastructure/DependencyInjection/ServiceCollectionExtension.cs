@@ -5,6 +5,7 @@ using DigitalWalletSystem.Application.Abstractions.Messaging.Email;
 using DigitalWalletSystem.Application.Abstractions.Persistence;
 using DigitalWalletSystem.Application.Abstractions.Security;
 using DigitalWalletSystem.Application.Abstractions.Services;
+using DigitalWalletSystem.Application.Features.Users.Interfaces;
 using DigitalWalletSystem.Infrastructure.BackGround;
 using DigitalWalletSystem.Infrastructure.EmailTemplates.Builder;
 using DigitalWalletSystem.Infrastructure.Identity.Access;
@@ -14,11 +15,13 @@ using DigitalWalletSystem.Infrastructure.Identity.Security;
 using DigitalWalletSystem.Infrastructure.Identity.Services.Implementations;
 using DigitalWalletSystem.Infrastructure.Identity.Services.Interfaces;
 using DigitalWalletSystem.Infrastructure.Messaging.Email;
+using DigitalWalletSystem.Infrastructure.Options;
 using DigitalWalletSystem.Infrastructure.Persistence.Context;
 using DigitalWalletSystem.Infrastructure.Persistence.DataSeeding.DigitalWalletSystem.Infrastructure.Persistence.DataSeeding;
 using DigitalWalletSystem.Infrastructure.Persistence.DataSeeding.Initialzer;
 using DigitalWalletSystem.Infrastructure.Persistence.Repositories;
 using DigitalWalletSystem.Infrastructure.Services;
+using DigitalWalletSystem.Infrastructure.Services.Queries;
 using DigitalWalletSystem.Shared.Options;
 using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -41,6 +44,12 @@ namespace DigitalWalletSystem.Infrastructure.DependencyInjection
             services.Configure<DataSeedingOptions>(
                 configuration.GetSection("DataSeeding"));
 
+
+            services.AddSingleton<IFileUrlGenerator, FileUrlGenerator>();
+
+            services.Configure<FileStorageOptions>(
+                configuration.GetSection("FileStorage"));
+
             services.AddScoped<IdentityCommandService>();
             services.AddScoped<UserQueryService>();
             services.AddSingleton<Hasher>();
@@ -60,7 +69,7 @@ namespace DigitalWalletSystem.Infrastructure.DependencyInjection
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             services.AddScoped<IEmailTemplateBuilder, EmailTemplateBuilder>();
-            services.AddScoped<IUrlBuilder,UrlBuilder>();
+            services.AddScoped<IAuthUrlBuilder,AuthUrlBuilder>();
             services.AddScoped<IBackgroundJobQueue, HangfireBackgroundJobQueue>();
 
 
@@ -70,6 +79,8 @@ namespace DigitalWalletSystem.Infrastructure.DependencyInjection
 
             services.Configure<AppUrlOptions>(configuration.GetSection("AppUrl"));
 
+
+            services.AddScoped<IUserProfileQueryService, UserProfileQueryService>();
 
                 services.AddHangfire(config =>
                 {

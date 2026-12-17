@@ -1,5 +1,5 @@
 ﻿using DigitalWalletSystem.Domain.Common;
-using DigitalWalletSystem.Infrastructure.Identity.Enums;
+using DigitalWalletSystem.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;

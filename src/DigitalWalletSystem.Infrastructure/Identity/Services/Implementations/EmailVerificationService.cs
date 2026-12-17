@@ -5,9 +5,9 @@ using DigitalWalletSystem.Application.Abstractions.Security;
 using DigitalWalletSystem.Application.Abstractions.Services;
 using DigitalWalletSystem.Application.Common.Errors;
 using DigitalWalletSystem.Application.Common.Messages.Success;
+using DigitalWalletSystem.Domain.Enums;
 using DigitalWalletSystem.Infrastructure.EmailTemplates.Builder;
 using DigitalWalletSystem.Infrastructure.Identity.Access;
-using DigitalWalletSystem.Infrastructure.Identity.Enums;
 using DigitalWalletSystem.Infrastructure.Identity.Models;
 using DigitalWalletSystem.Infrastructure.Identity.Security;
 using DigitalWalletSystem.Infrastructure.Services;
@@ -20,7 +20,7 @@ using System.Text;
 
 namespace DigitalWalletSystem.Infrastructure.Identity.Services.Implementations
 {
-    internal class EmailVerificationService(IEmailTemplateBuilder templateBuilder, IUrlBuilder urlBuilder, IBackgroundJobQueue backGroundJobQueue, UserQueryService QueryService, Hasher hasher, IUnitOfWork unitOfWork) : IEmailVerificationService
+    internal class EmailVerificationService(IEmailTemplateBuilder templateBuilder, IAuthUrlBuilder urlBuilder, IBackgroundJobQueue backGroundJobQueue, UserQueryService QueryService, Hasher hasher, IUnitOfWork unitOfWork) : IEmailVerificationService
     {
 
 

@@ -8,7 +8,7 @@ using MimeKit;
 using MailKit.Net.Smtp;
 using MailKit;
 using MailKit.Security;
-using DigitalWalletSystem.Shared.Options;
+using DigitalWalletSystem.Infrastructure.Options;
 
 namespace DigitalWalletSystem.Infrastructure.Messaging.Email
 {
