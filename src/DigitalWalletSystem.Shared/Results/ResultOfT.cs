@@ -4,7 +4,7 @@ using DigitalWalletSystem.Shared.Errors;
 
 namespace DigitalWalletSystem.Shared.Results
 {
-    public class Result<T> : Result
+    public class Result<T> : Result,IValidationResult<Result<T>>
     {
         public T? Value { get; }
 

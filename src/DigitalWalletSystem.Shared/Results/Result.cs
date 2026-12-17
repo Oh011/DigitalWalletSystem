@@ -4,8 +4,12 @@ using DigitalWalletSystem.Shared.Errors;
 
 namespace DigitalWalletSystem.Shared.Results
 {
-
-    public class Result
+    public interface IValidationResult<TSelf> where TSelf : IValidationResult<TSelf>
+    {
+        static abstract TSelf Validation(
+            Dictionary<string, List<ValidationErrorDetail>> errors, string message);
+    }
+    public class Result:IValidationResult<Result>
     {
         public bool IsSuccess { get; }
         public string? Message { get; }

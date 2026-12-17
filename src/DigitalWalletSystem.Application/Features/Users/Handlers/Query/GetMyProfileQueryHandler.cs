@@ -30,7 +30,7 @@ namespace DigitalWalletSystem.Application.Features.Users.Handlers.Query
         {
             var userId = currentUserService.ApplicationUserId;
             if (userId == null)
-                return Result<MyProfileDto>.Forbidden("User is not authenticated");
+                return Result<MyProfileDto>.Unauthorized("User is not authenticated");
 
 
             var profile = await userProfileQueryService.GetByAuthUserIdAsync(userId.Value, cancellationToken);

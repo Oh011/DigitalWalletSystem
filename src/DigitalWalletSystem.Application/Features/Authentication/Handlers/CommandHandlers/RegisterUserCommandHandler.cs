@@ -72,7 +72,9 @@ namespace DigitalWalletSystem.Application.Features.Authentication.Handlers.Comma
             {
                 AuthUserId = authResult.Value,
                 FirstName = request.FirstName,
-                LastName = request.LastName
+                LastName = request.LastName,
+                PhoneNumber = request.PhoneNumber,
+                
 
             };
 

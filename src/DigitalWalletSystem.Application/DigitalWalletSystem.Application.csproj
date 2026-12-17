@@ -10,7 +10,6 @@
     <Folder Include="Features\Authentication\Dtos\Requests\" />
     <Folder Include="Features\Authentication\Handlers\QueryHandlers\" />
     <Folder Include="Features\Authentication\Queries\" />
-    <Folder Include="Features\Users\Commands\" />
     <Folder Include="Features\Users\Dtos\Internal\" />
   </ItemGroup>
 

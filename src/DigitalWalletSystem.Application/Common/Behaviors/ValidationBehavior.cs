@@ -9,7 +9,7 @@ namespace UrlShortener.Application.Common.Behaviors
 {
 
     //--> is means it’s a pipeline behavior that runs whenever _mediator.Send() is called
-    internal class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : notnull
+    internal class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : notnull where TResponse : IValidationResult<TResponse>
     {
 
 
@@ -61,13 +61,10 @@ namespace UrlShortener.Application.Common.Behaviors
                         );
 
 
-                    return (TResponse)(object)Result.Validation(
-
-                             errorDict,
-                             "Validation failed");
+                    return TResponse.Validation(errorDict, "Validation failed");
 
 
-                     
+
                 }
 
 
