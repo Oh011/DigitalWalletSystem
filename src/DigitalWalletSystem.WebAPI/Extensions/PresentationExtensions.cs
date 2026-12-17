@@ -1,13 +1,11 @@
 ﻿using DigitalWalletSystem.Api.SwaggerOptions;
+using DigitalWalletSystem.WebAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Versioning;
-using Microsoft.Extensions.Options;
 using Microsoft.OpenApi;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-
-
 
 
 namespace DigitalWalletSystem.Api.Extensions
@@ -19,7 +17,10 @@ namespace DigitalWalletSystem.Api.Extensions
         public static IServiceCollection AddPresenation(this IServiceCollection services)
         {
 
-            services.AddEndpointsApiExplorer(); // for minimal APIs & OpenAPI
+            services.AddEndpointsApiExplorer(); // for minimal APIs & OpenAPI4
+
+
+            services.AddScoped<CookieService>();
 
             services.AddControllers()
             .AddJsonOptions(options =>
@@ -69,43 +70,36 @@ namespace DigitalWalletSystem.Api.Extensions
         private static void ConfigureSwaggerOptions(IServiceCollection Services)
         {
 
-            Services.AddSwaggerGen(c =>
+
+
+
+           Services.AddSwaggerGen(options =>
             {
 
 
-
-                // Include XML comments (see next step) --> to enable Xml Documents
                 var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
                 var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
-                c.IncludeXmlComments(xmlPath);
+                options.IncludeXmlComments(xmlPath);
 
-
-
-
-                // Add JWT Auth support
-                c.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.OpenApiSecurityScheme
+                // Step 1: Define the scheme — same as before
+                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
-                    Name = "Authorization",
-                    Type = SecuritySchemeType.ApiKey,
-                    Scheme = "Bearer",
-                    BearerFormat = "JWT",
                     In = ParameterLocation.Header,
-                    Description = "Enter 'Bearer {your JWT token}'"
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.Http,
+                    BearerFormat = "JWT",
+                    Scheme = "Bearer",
+                    Description = "Enter your JWT token (no 'Bearer ' prefix needed)"
                 });
 
-
-
-
-
-                c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+                // Step 2: NEW delegate-based syntax for .NET 10 / Swashbuckle v10
+                options.AddSecurityRequirement(document => new()
                 {
-                    [new OpenApiSecuritySchemeReference("bearer", document)] = []
+                    [new OpenApiSecuritySchemeReference("Bearer", document)] = []
                 });
-
-
-
-
             });
+
+
 
             Services.AddVersionedApiExplorer(options =>
             {

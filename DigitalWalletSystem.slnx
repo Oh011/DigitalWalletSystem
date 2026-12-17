@@ -3,7 +3,7 @@
     <Project Path="src/DigitalWalletSystem.Application/DigitalWalletSystem.Application.csproj" />
     <Project Path="src/DigitalWalletSystem.Domain/DigitalWalletSystem.Domain.csproj" />
   </Folder>
-  <Project Path="DigitalWalletSystem.Shared/DigitalWalletSystem.Shared.csproj" Id="25e995fb-fa76-414f-a466-cba7599b3da5" />
   <Project Path="src/DigitalWalletSystem.Infrastructure/DigitalWalletSystem.Infrastructure.csproj" />
+  <Project Path="src/DigitalWalletSystem.Shared/DigitalWalletSystem.Shared.csproj" />
   <Project Path="src/DigitalWalletSystem.WebAPI/DigitalWalletSystem.WebAPI.csproj" Id="7c050cb2-ae33-4192-8db5-038760a5e675" />
 </Solution>

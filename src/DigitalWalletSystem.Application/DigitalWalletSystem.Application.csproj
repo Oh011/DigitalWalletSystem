@@ -7,13 +7,22 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Abstractions\Services\" />
-    <Folder Include="Abstractions\Security\" />
-    <Folder Include="Abstractions\Persistence\" />
-    <Folder Include="Common\" />
-    <Folder Include="Features\" />
-    <Folder Include="DependecnyInjcetion\" />
-    <Folder Include="Services\" />
+    <Folder Include="Features\Authentication\Handlers\QueryHandlers\" />
+    <Folder Include="Features\Authentication\Queries\" />
+    <Folder Include="Features\WalletUser\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.1.1" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
+    <PackageReference Include="MediatR" Version="14.1.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.5" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DigitalWalletSystem.Domain\DigitalWalletSystem.Domain.csproj" />
+    <ProjectReference Include="..\DigitalWalletSystem.Shared\DigitalWalletSystem.Shared.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,20 @@
+[
+  {
+    "Code": "EGP",
+    "Name": "Egyptian Pound",
+    "ExchangeRateToBase": 1,
+    "IsActive": true
+  },
+  {
+    "Code": "USD",
+    "Name": "US Dollar",
+    "ExchangeRateToBase": 51.76,
+    "IsActive": true
+  },
+  {
+    "Code": "EUR",
+    "Name": "Euro",
+    "ExchangeRateToBase": 60.45,
+    "IsActive": true
+  }
+]

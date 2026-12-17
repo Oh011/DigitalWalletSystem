@@ -10,4 +10,8 @@
     <Folder Include="DomainEvents\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\DigitalWalletSystem.Shared\DigitalWalletSystem.Shared.csproj" />
+  </ItemGroup>
+
 </Project>

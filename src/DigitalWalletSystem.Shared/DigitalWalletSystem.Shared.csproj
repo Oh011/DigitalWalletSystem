@@ -6,10 +6,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="Errors\" />
-    <Folder Include="Options\" />
-    <Folder Include="Results\" />
-  </ItemGroup>
-
 </Project>

@@ -4,11 +4,14 @@ using System.Text;
 
 namespace DigitalWalletSystem.Domain.Enums
 {
+
+
     public enum WalletStatus
     {
-        Active,
-        Suspended,
-        Closed
+        Active = 1,
+        Frozen = 2,
+        Closed = 3
     }
+
 
 }
