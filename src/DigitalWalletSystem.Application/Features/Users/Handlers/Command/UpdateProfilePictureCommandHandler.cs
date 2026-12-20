@@ -63,7 +63,7 @@ namespace DigitalWalletSystem.Application.Features.Users.Handlers.Command
                 return Result<MyProfileDto>.FromResult(validationResult);
 
             // 2. Generate a unique filename using the detected extension.
-            var extension = validationResult.Value.Extension;
+            var extension = validationResult.Value!.Extension;
             var fileName = $"{Guid.NewGuid()}{extension}";
 
             // 3. Keep the old relative path.

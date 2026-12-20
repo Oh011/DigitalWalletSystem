@@ -1,6 +1,4 @@
-﻿
-using DigitalWalletSystem.Api.Extensions;
-using DigitalWalletSystem.Application.Common.Dtos;
+﻿using DigitalWalletSystem.Application.Common.Dtos;
 using DigitalWalletSystem.Application.Features.Users.Commands;
 using DigitalWalletSystem.Application.Features.Users.Dtos.Results;
 using DigitalWalletSystem.Application.Features.Users.Queries;
@@ -121,6 +119,7 @@ namespace DigitalWalletSystem.WebAPI.Controllers
             var result = await mediator.Send(command, cancellationToken);
 
             return result.ToApiResponse();
+        
         }
     }
 }

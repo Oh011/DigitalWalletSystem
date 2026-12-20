@@ -6,6 +6,7 @@ using DigitalWalletSystem.Application.Abstractions.Persistence;
 using DigitalWalletSystem.Application.Abstractions.Security;
 using DigitalWalletSystem.Application.Abstractions.Services;
 using DigitalWalletSystem.Application.Abstractions.Services.files;
+using DigitalWalletSystem.Application.Features.Admin.UserManagement.Interfaces;
 using DigitalWalletSystem.Application.Features.Users.Interfaces;
 using DigitalWalletSystem.Infrastructure.BackGround;
 using DigitalWalletSystem.Infrastructure.EmailTemplates.Builder;
@@ -59,6 +60,9 @@ namespace DigitalWalletSystem.Infrastructure.DependencyInjection
             services.AddScoped<UserQueryService>();
             services.AddSingleton<Hasher>();
             services.AddSingleton<CredentialValidator>();
+
+
+            services.AddScoped<IAdminUserQueryService, AdminUserQueryService>();
 
 
             services.AddScoped<IUserClaimsFactory, UserClaimsFactory>();
