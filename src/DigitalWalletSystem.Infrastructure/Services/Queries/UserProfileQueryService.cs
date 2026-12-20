@@ -1,4 +1,4 @@
-﻿using DigitalWalletSystem.Application.Abstractions.Services;
+﻿using DigitalWalletSystem.Application.Abstractions.Services.files;
 using DigitalWalletSystem.Application.Features.Users.Dtos.Results;
 using DigitalWalletSystem.Application.Features.Users.Interfaces;
 using DigitalWalletSystem.Domain.Entities;
@@ -19,6 +19,22 @@ namespace DigitalWalletSystem.Infrastructure.Services.Queries
             _fileUrlGenerator = fileUrlGenerator;
         }
 
+        public async Task<MyAccountStatusDto?> GetAccountStatusAsync(long authUserId, CancellationToken cancellationToken)
+        {
+            return await (from WalletUser in _context.Set<WalletUser>()
+                          join authUser in _context.Set<ApplicationUser>()
+                          on WalletUser.AuthUserId equals authUser.Id
+                          where authUser.Id == authUserId
+                          select new MyAccountStatusDto
+                          {
+                              AccountStatus = authUser.Status,
+                              IsEmailConfirmed=authUser.IsEmailConfirmed,
+                              KycStatus = WalletUser.KycStatus
+                          })
+                          .AsNoTracking()
+                          .FirstOrDefaultAsync(cancellationToken);
+        }
+
         public async Task<MyProfileDto?> GetByAuthUserIdAsync(
             long authUserId,
             CancellationToken cancellationToken)
@@ -36,7 +52,7 @@ namespace DigitalWalletSystem.Infrastructure.Services.Queries
         Email = authUser.Email,
         FirstName = walletUser.FirstName,
         LastName = walletUser.LastName,
-        ProfilePicturePath = walletUser.ProfileImageUrl,
+        ProfilePicturePath = walletUser.ProfilePicturePath,
         AccountStatus = authUser.Status,
         KycStatus = walletUser.KycStatus,
         CreatedAt = walletUser.CreatedAt

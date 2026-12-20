@@ -5,6 +5,7 @@ using DigitalWalletSystem.Application.Abstractions.Messaging.Email;
 using DigitalWalletSystem.Application.Abstractions.Persistence;
 using DigitalWalletSystem.Application.Abstractions.Security;
 using DigitalWalletSystem.Application.Abstractions.Services;
+using DigitalWalletSystem.Application.Abstractions.Services.files;
 using DigitalWalletSystem.Application.Features.Users.Interfaces;
 using DigitalWalletSystem.Infrastructure.BackGround;
 using DigitalWalletSystem.Infrastructure.EmailTemplates.Builder;
@@ -43,6 +44,10 @@ namespace DigitalWalletSystem.Infrastructure.DependencyInjection
           
             services.Configure<DataSeedingOptions>(
                 configuration.GetSection("DataSeeding"));
+
+
+            services.AddSingleton<IFileStorage, LocalFileStorage>();
+            services.AddSingleton<IImageContentValidator, ImageContentValidator>();
 
 
             services.AddSingleton<IFileUrlGenerator, FileUrlGenerator>();

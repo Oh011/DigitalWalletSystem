@@ -1,4 +1,4 @@
-﻿using DigitalWalletSystem.Application.Abstractions.Services;
+﻿using DigitalWalletSystem.Application.Abstractions.Services.files;
 using DigitalWalletSystem.Infrastructure.Options;
 using Microsoft.Extensions.Options;
 using System;

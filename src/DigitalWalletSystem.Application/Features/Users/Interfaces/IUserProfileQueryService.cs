@@ -10,5 +10,10 @@ namespace DigitalWalletSystem.Application.Features.Users.Interfaces
         Task<MyProfileDto?> GetByAuthUserIdAsync(
             long authUserId,
             CancellationToken cancellationToken);
+
+
+        Task<MyAccountStatusDto?> GetAccountStatusAsync(
+     long authUserId,
+     CancellationToken cancellationToken);
     }
 }

@@ -25,7 +25,7 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(50);
 
-            builder.Property(u => u.ProfileImageUrl)
+            builder.Property(u => u.ProfilePicturePath)
                 .HasMaxLength(250);
 
             builder.Property(u => u.PhoneNumber)
@@ -42,7 +42,7 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(20);
 
-            builder.Property(x => x.ProfileImageUrl)
+            builder.Property(x => x.ProfilePicturePath)
     .HasMaxLength(500)
     .IsRequired(false);
 

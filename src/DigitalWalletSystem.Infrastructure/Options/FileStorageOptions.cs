@@ -6,6 +6,8 @@ namespace DigitalWalletSystem.Infrastructure.Options
 {
     public class FileStorageOptions
     {
-        public string PublicBaseUrl { get; set; } = null!;
+        public string RootPath { get; set; } = "Uploads";
+
+        public string PublicBaseUrl { get; set; } = string.Empty;
     }
 }
