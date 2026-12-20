@@ -20,6 +20,8 @@ namespace DigitalWalletSystem.Application.Features.Admin.UserManagement.Handlers
         public async Task<Result<AdminUserDetailsDto?>> Handle(GetUserDetailsQuery request, CancellationToken cancellationToken)
         {
 
+
+
             var user = await _adminUserQueryService.GetUserDetailsAsync(
            request.UserId, cancellationToken);
 

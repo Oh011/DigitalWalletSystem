@@ -22,8 +22,10 @@ using DigitalWalletSystem.Infrastructure.Persistence.Context;
 using DigitalWalletSystem.Infrastructure.Persistence.DataSeeding.DigitalWalletSystem.Infrastructure.Persistence.DataSeeding;
 using DigitalWalletSystem.Infrastructure.Persistence.DataSeeding.Initialzer;
 using DigitalWalletSystem.Infrastructure.Persistence.Repositories;
-using DigitalWalletSystem.Infrastructure.Services;
+using DigitalWalletSystem.Infrastructure.Services.Authentication;
+using DigitalWalletSystem.Infrastructure.Services.FileStorage;
 using DigitalWalletSystem.Infrastructure.Services.Queries;
+using DigitalWalletSystem.Infrastructure.Services.Wallets;
 using DigitalWalletSystem.Shared.Options;
 using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -46,6 +48,8 @@ namespace DigitalWalletSystem.Infrastructure.DependencyInjection
             services.Configure<DataSeedingOptions>(
                 configuration.GetSection("DataSeeding"));
 
+
+            services.AddScoped<IAccountManagementService, AccountManagementService>();
 
             services.AddSingleton<IFileStorage, LocalFileStorage>();
             services.AddSingleton<IImageContentValidator, ImageContentValidator>();

@@ -6,7 +6,7 @@ using SixLabors.ImageSharp;
 
 
 
-namespace DigitalWalletSystem.Infrastructure.Services
+namespace DigitalWalletSystem.Infrastructure.Services.FileStorage
 {
     public class ImageContentValidator : IImageContentValidator
     {

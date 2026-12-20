@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace DigitalWalletSystem.Infrastructure.Services.Wallet
+namespace DigitalWalletSystem.Infrastructure.Services.Wallets
 {
     public class WalletNumberGenerator : IWalletNumberGenerator
     {

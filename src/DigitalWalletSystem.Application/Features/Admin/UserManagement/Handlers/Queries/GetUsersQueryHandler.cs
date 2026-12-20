@@ -1,4 +1,5 @@
-﻿using DigitalWalletSystem.Application.Features.Admin.UserManagement.Dtos.Results;
+﻿using DigitalWalletSystem.Application.Features.Admin.UserManagement.Dtos.Internal;
+using DigitalWalletSystem.Application.Features.Admin.UserManagement.Dtos.Results;
 using DigitalWalletSystem.Application.Features.Admin.UserManagement.Interfaces;
 using DigitalWalletSystem.Application.Features.Admin.UserManagement.Queries;
 using DigitalWalletSystem.Shared.Results;
@@ -22,8 +23,22 @@ namespace DigitalWalletSystem.Application.Features.Admin.UserManagement.Handlers
 
         public async Task<Result<PaginatedResult<AdminUserListDto>>> Handle(GetUsersQuery request, CancellationToken cancellationToken)
         {
-            var result = await _adminUserQueryService.GetUsersAsync(request, cancellationToken);
-            return Result<PaginatedResult<AdminUserListDto>>.Success(result);
+
+            var filter = new AdminUsersFilter
+            {
+                SearchTerm = request.SearchTerm,
+                AccountStatus = request.AccountStatus,
+                KycStatus = request.KycStatus,
+                SortBy = request.SortBy,
+                SortDescending = request.SortDescending,
+                PageIndex = request.PageIndex,
+                PageSize = request.PageSize
+            };
+
+            var users = await _adminUserQueryService.GetUsersAsync(
+                filter, cancellationToken);
+
+            return Result<PaginatedResult<AdminUserListDto>>.Success(users);
         }
     }
 }

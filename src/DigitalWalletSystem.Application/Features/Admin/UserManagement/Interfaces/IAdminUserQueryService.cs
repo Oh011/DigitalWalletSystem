@@ -1,4 +1,5 @@
-﻿using DigitalWalletSystem.Application.Features.Admin.UserManagement.Dtos.Results;
+﻿using DigitalWalletSystem.Application.Features.Admin.UserManagement.Dtos.Internal;
+using DigitalWalletSystem.Application.Features.Admin.UserManagement.Dtos.Results;
 using DigitalWalletSystem.Application.Features.Admin.UserManagement.Queries;
 using DigitalWalletSystem.Shared.Results;
 using System;
@@ -10,7 +11,7 @@ namespace DigitalWalletSystem.Application.Features.Admin.UserManagement.Interfac
     public interface IAdminUserQueryService
     {
         Task<PaginatedResult<AdminUserListDto>> GetUsersAsync(
-            GetUsersQuery parameters,
+            AdminUsersFilter parameters,
             CancellationToken cancellationToken);
 
         Task<AdminUserDetailsDto?> GetUserDetailsAsync(

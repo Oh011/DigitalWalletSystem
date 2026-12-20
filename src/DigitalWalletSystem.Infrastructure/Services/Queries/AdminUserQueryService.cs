@@ -1,4 +1,5 @@
 ﻿using DigitalWalletSystem.Application.Abstractions.Services.files;
+using DigitalWalletSystem.Application.Features.Admin.UserManagement.Dtos.Internal;
 using DigitalWalletSystem.Application.Features.Admin.UserManagement.Dtos.Results;
 using DigitalWalletSystem.Application.Features.Admin.UserManagement.Enums;
 using DigitalWalletSystem.Application.Features.Admin.UserManagement.Interfaces;
@@ -78,7 +79,7 @@ namespace DigitalWalletSystem.Infrastructure.Services.Queries
 
 
         public async Task<PaginatedResult<AdminUserListDto>> GetUsersAsync(
-    GetUsersQuery parameters,
+    AdminUsersFilter parameters,
     CancellationToken cancellationToken)
         {
             var query =

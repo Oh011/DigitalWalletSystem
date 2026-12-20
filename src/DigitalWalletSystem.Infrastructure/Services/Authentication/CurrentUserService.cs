@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Security.Claims;
 using System.Text;
 
-namespace DigitalWalletSystem.Infrastructure.Services
+namespace DigitalWalletSystem.Infrastructure.Services.Authentication
 {
     internal class CurrentUserService : ICurrentUserService
     {

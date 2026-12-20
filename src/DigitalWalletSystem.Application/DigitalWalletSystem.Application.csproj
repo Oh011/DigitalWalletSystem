@@ -8,8 +8,6 @@
 
   <ItemGroup>
     <Folder Include="Features\Admin\KycManagement\" />
-    <Folder Include="Features\Admin\UserManagement\Commands\" />
-    <Folder Include="Features\Admin\UserManagement\Handlers\Commands\" />
     <Folder Include="Features\Admin\WalletManagement\" />
     <Folder Include="Features\Authentication\Dtos\Requests\" />
     <Folder Include="Features\Authentication\Handlers\QueryHandlers\" />

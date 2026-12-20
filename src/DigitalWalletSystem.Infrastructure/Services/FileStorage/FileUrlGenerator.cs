@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace DigitalWalletSystem.Infrastructure.Services
+namespace DigitalWalletSystem.Infrastructure.Services.FileStorage
 {
     internal class FileUrlGenerator : IFileUrlGenerator
     {

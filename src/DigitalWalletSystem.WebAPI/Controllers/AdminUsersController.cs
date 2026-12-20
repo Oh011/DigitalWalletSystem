@@ -1,4 +1,5 @@
-﻿using DigitalWalletSystem.Application.Features.Admin.UserManagement.Queries;
+﻿using DigitalWalletSystem.Application.Features.Admin.UserManagement.Commands;
+using DigitalWalletSystem.Application.Features.Admin.UserManagement.Queries;
 using DigitalWalletSystem.WebAPI.Extensions;
 using DigitalWalletSystem.WebAPI.Responses.Api;
 using MediatR;
@@ -40,6 +41,31 @@ namespace DigitalWalletSystem.WebAPI.Controllers
         {
             var result = await mediator.Send(
                 new GetUserDetailsQuery(userId),
+                cancellationToken);
+
+            return result.ToApiResponse();
+        }
+
+
+        [HttpPatch("{userId:long}/suspend")]
+        public async Task<ActionResult<ApiResponse>> SuspendUser(
+    long userId,
+    CancellationToken cancellationToken)
+        {
+            var result = await mediator.Send(
+                new SuspendUserCommand(userId),
+                cancellationToken);
+
+            return result.ToApiResponse();
+        }
+
+        [HttpPatch("{userId:long}/reactivate")]
+        public async Task<ActionResult<ApiResponse>> ReactivateUser(
+            long userId,
+            CancellationToken cancellationToken)
+        {
+            var result = await mediator.Send(
+                new ReactivateUserCommand(userId),
                 cancellationToken);
 
             return result.ToApiResponse();

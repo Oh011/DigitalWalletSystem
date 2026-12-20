@@ -1,10 +1,9 @@
-﻿
-using DigitalWalletSystem.Application.Abstractions.Services.files;
+﻿using DigitalWalletSystem.Application.Abstractions.Services.files;
 using DigitalWalletSystem.Infrastructure.Options;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
-namespace DigitalWalletSystem.Infrastructure.Services;
+namespace DigitalWalletSystem.Infrastructure.Services.FileStorage;
 
 public class LocalFileStorage : IFileStorage
 {
