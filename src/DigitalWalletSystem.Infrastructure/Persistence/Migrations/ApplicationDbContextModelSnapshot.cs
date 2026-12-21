@@ -56,6 +56,119 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Migrations
                     b.ToTable("Currencies", (string)null);
                 });
 
+            modelBuilder.Entity("DigitalWalletSystem.Domain.Entities.KycDocument", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DocumentType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("KycSubmissionId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KycSubmissionId", "DocumentType")
+                        .IsUnique();
+
+                    b.ToTable("KycDocuments", (string)null);
+                });
+
+            modelBuilder.Entity("DigitalWalletSystem.Domain.Entities.KycSubmission", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LegalFirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("LegalLastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NationalIdNumber")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("RejectionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("ReviewedByApplicationUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("SubmittedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("WalletUserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReviewedByApplicationUserId");
+
+                    b.HasIndex("WalletUserId")
+                        .IsUnique()
+                        .HasFilter("[Status] = 1");
+
+                    b.HasIndex("Status", "SubmittedAt");
+
+                    b.HasIndex("WalletUserId", "SubmittedAt");
+
+                    b.ToTable("KycSubmissions", (string)null);
+                });
+
             modelBuilder.Entity("DigitalWalletSystem.Domain.Entities.Wallet", b =>
                 {
                     b.Property<long>("Id")
@@ -134,6 +247,10 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("Address")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
                     b.Property<long>("AuthUserId")
                         .HasColumnType("bigint");
 
@@ -161,9 +278,6 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("NationalId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<string>("PhoneNumber")
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
@@ -181,10 +295,6 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.HasIndex("CurrencyId");
-
-                    b.HasIndex("NationalId")
-                        .IsUnique()
-                        .HasFilter("[NationalId] IS NOT NULL");
 
                     b.ToTable("WalletUsers", (string)null);
                 });
@@ -469,6 +579,33 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Migrations
                     b.ToTable("Roles", (string)null);
                 });
 
+            modelBuilder.Entity("DigitalWalletSystem.Domain.Entities.KycDocument", b =>
+                {
+                    b.HasOne("DigitalWalletSystem.Domain.Entities.KycSubmission", "KycSubmission")
+                        .WithMany("Documents")
+                        .HasForeignKey("KycSubmissionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("KycSubmission");
+                });
+
+            modelBuilder.Entity("DigitalWalletSystem.Domain.Entities.KycSubmission", b =>
+                {
+                    b.HasOne("DigitalWalletSystem.Infrastructure.Identity.Models.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("ReviewedByApplicationUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("DigitalWalletSystem.Domain.Entities.WalletUser", "WalletUser")
+                        .WithMany("KycSubmissions")
+                        .HasForeignKey("WalletUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("WalletUser");
+                });
+
             modelBuilder.Entity("DigitalWalletSystem.Domain.Entities.Wallet", b =>
                 {
                     b.HasOne("DigitalWalletSystem.Domain.Entities.Currency", "Currency")
@@ -567,8 +704,15 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Migrations
                     b.Navigation("Wallets");
                 });
 
+            modelBuilder.Entity("DigitalWalletSystem.Domain.Entities.KycSubmission", b =>
+                {
+                    b.Navigation("Documents");
+                });
+
             modelBuilder.Entity("DigitalWalletSystem.Domain.Entities.WalletUser", b =>
                 {
+                    b.Navigation("KycSubmissions");
+
                     b.Navigation("Wallets");
                 });
 

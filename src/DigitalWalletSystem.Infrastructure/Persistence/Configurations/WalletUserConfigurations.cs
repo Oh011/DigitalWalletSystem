@@ -32,9 +32,11 @@ namespace DigitalWalletSystem.Infrastructure.Persistence.Configurations
                 .HasMaxLength(20);
 
 
-            builder.HasIndex(x => x.NationalId)
-    .IsUnique()
-    .HasFilter("[NationalId] IS NOT NULL");
+            builder.Property(u => u.Address)
+                .HasMaxLength(250)
+                .IsRequired(false);
+
+
 
 
             builder.Property(w=>w.KycStatus)

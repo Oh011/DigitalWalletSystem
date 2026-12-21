@@ -22,10 +22,16 @@ namespace DigitalWalletSystem.Domain.Entities
         public string ? ProfilePicturePath { get; set; }
 
 
-        public string? NationalId { get; set; }
+  
 
         public string? PhoneNumber { get; set; }
 
+
+        public string? Address { get; private set; }
+
+
+        public ICollection<KycSubmission> KycSubmissions { get; private set; }
+    = new List<KycSubmission>();
 
         private readonly HashSet<Wallet> _wallets = new();
         public IReadOnlyCollection<Wallet> Wallets => _wallets;

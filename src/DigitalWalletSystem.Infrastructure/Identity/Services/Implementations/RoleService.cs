@@ -1,6 +1,5 @@
 ﻿using DigitalWalletSystem.Application.Abstractions.Persistence;
 using DigitalWalletSystem.Application.Abstractions.Security;
-using DigitalWalletSystem.Application.Abstractions.Services;
 using DigitalWalletSystem.Application.Common.Errors;
 using DigitalWalletSystem.Infrastructure.Identity.Access;
 using DigitalWalletSystem.Infrastructure.Identity.Models;
